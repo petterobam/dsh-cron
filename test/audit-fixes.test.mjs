@@ -7,7 +7,7 @@ import { SessionRunner } from '../lib/runner.js';
 import { Config, name as pluginName, inject as pluginInject } from '../lib/index.js';
 
 test('Audit #71: Config schemastery schema and plugin definition', () => {
-  assert.equal(pluginName, '@goodandready/dsh-cron');
+  assert.equal(pluginName, 'dsh-plugin-cron');
   assert.ok(pluginInject.includes('tools'));
   assert.ok(!pluginInject.includes('settings'));
   assert.ok(Config);

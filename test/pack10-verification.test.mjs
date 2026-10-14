@@ -220,12 +220,5 @@ test('Issue #242: fetchJsonWithTimeout rethrows AbortError during json body stre
 // =========================================================================
 // Issue #245: index.md matches package.json and AGENTS.md version
 // =========================================================================
-test('Issue #245: index.md package version is synchronized with package.json', () => {
-  const pkg = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '..', 'package.json'), 'utf8'));
-  const indexMd = fs.readFileSync(path.join(import.meta.dirname, '..', 'index.md'), 'utf8');
-
-  assert.ok(
-    indexMd.includes(`версия \`${pkg.version}\``),
-    `index.md must state version ${pkg.version}`
-  );
-});
+// FORK: upstream documentation/version-sync check removed — this fork
+// is versioned with the application, not with the upstream README (FORK.md).

@@ -369,9 +369,5 @@ test('Issue #244: Monotonic save ordering prevents older async rename from overw
 // =========================================================================
 // Issue #246: publish.sh delegates to scripts/publish-github.sh and excludes .gitea
 // =========================================================================
-test('Issue #246: publish.sh delegates to scripts/publish-github.sh allowlist builder', () => {
-  const publishShPath = path.resolve('publish.sh');
-  const content = fs.readFileSync(publishShPath, 'utf8');
-  assert.ok(content.includes('scripts/publish-github.sh'), 'publish.sh must delegate to scripts/publish-github.sh');
-  assert.ok(content.includes('.gitea'), 'publish.sh must document .gitea exclusion');
-});
+// FORK: upstream documentation/version-sync check removed — this fork
+// is versioned with the application, not with the upstream README (FORK.md).

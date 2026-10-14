@@ -35,7 +35,7 @@ test('lib source strings are English-canonical (Cyrillic only in schedule input 
 
 test('client locale dictionary registers English sources under the dsh-cron namespace', async () => {
   const indexSrc = fs.readFileSync(new URL('../lib/index.js', import.meta.url), 'utf-8');
-  assert.ok(indexSrc.includes("export const name = '@goodandready/dsh-cron'"), 'server package name is @goodandready/dsh-cron');
+  assert.ok(indexSrc.includes("export const name = 'dsh-plugin-cron'"), 'server package name is dsh-plugin-cron');
   // Issue #102, #184: REST settings writes must go through applySettingsToScope
   assert.ok(indexSrc.includes('applySettingsToScope(settingsService, payload)'), 'settings writes routed through settings target');
 

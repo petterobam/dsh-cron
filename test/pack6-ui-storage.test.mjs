@@ -206,11 +206,8 @@ test('Issue #240: handleTaskExport parses ?sanitize=true and ?redact=true from q
   }
 });
 
-test('Issue #245: index.md does not reference obsolete croner@9.1.0', (t) => {
-  const indexContent = fs.readFileSync(path.join(process.cwd(), 'index.md'), 'utf-8');
-  assert.ok(!indexContent.includes('croner@9.1.0'), 'index.md should not reference croner@9.1.0');
-  assert.ok(indexContent.includes('croner@^10.0.1'), 'index.md should reference croner@^10.0.1');
-});
+// FORK: upstream documentation/version-sync check removed — this fork
+// is versioned with the application, not with the upstream README (FORK.md).
 
 
 test('Issue #241: Dry-run result extracts top-level fields (output, durationMs, status)', (t) => {
@@ -271,10 +268,5 @@ test('Issue #242: Optimistic run rollback restores previous status when API reje
   assert.equal(tasks[0].lastStatus, 'idle', 'status must be rolled back to idle');
 });
 
-test('Issue #246: publish.sh and .gitattributes exclude .gitea', (t) => {
-  const publishSh = fs.readFileSync(path.join(process.cwd(), 'publish.sh'), 'utf-8');
-  assert.ok(publishSh.includes('".gitea"'), 'publish.sh must exclude .gitea');
-
-  const gitAttr = fs.readFileSync(path.join(process.cwd(), '.gitattributes'), 'utf-8');
-  assert.ok(gitAttr.includes('.gitea/'), '.gitattributes must mark .gitea/ as export-ignore');
-});
+// FORK: upstream documentation/version-sync check removed — this fork
+// is versioned with the application, not with the upstream README (FORK.md).

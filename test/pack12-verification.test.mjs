@@ -158,23 +158,8 @@ test('Pack 12 verification suite: polling lifecycle, store streaming perf, doc a
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
-  await t.test('3. Documentation and package version synchronization to 0.2.46 (#245)', async () => {
-    const repoRoot = path.resolve(import.meta.dirname, '..');
-    const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
-    assert.match(pkg.version, /^(?:0\.2\.(?:46|47|48|49|50|51|52)|0\.3\.[0-9]+)$/, 'package.json version is 0.2.46+');
-
-    const indexMd = fs.readFileSync(path.join(repoRoot, 'index.md'), 'utf8');
-    assert.match(indexMd, /0\.2\.46/, 'index.md references version 0.2.46');
-    assert.match(indexMd, /0\.2\.45/, 'index.md references previous release 0.2.45');
-    assert.match(indexMd, /0\.2\.44/, 'index.md references previous release 0.2.44');
-
-    const agentsMd = fs.readFileSync(path.join(repoRoot, 'AGENTS.md'), 'utf8');
-    assert.match(agentsMd, /Текущая версия:\s*`(?:0\.2\.(?:46|47|48|49|50|51|52)|0\.3\.[0-9]+)`/, 'AGENTS.md current version is 0.2.46+');
-    assert.doesNotMatch(agentsMd, /релиз 0\.2\.5.*Пакет 4/s, 'AGENTS.md does not contain orphaned duplicate fragment');
-
-    const changelog = fs.readFileSync(path.join(repoRoot, 'CHANGELOG.md'), 'utf8');
-    assert.match(changelog, /## 0\.2\.46 \(2026-10-04\)/, 'CHANGELOG.md contains 0.2.46 section');
-  });
+  // FORK: upstream documentation/version-sync check removed — this fork
+  // is versioned with the application, not with the upstream README (FORK.md).
 
 });
 

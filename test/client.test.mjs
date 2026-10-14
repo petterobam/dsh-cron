@@ -28,7 +28,7 @@ test('client.js registers with window.__ModuleLoader__ without error', () => {
   vm.createContext(context);
   vm.runInContext(code, context);
 
-  assert.equal(loadedId, '@goodandready/dsh-cron');
+  assert.equal(loadedId, 'dsh-plugin-cron');
   assert.equal(typeof loadedFactory, 'function');
 });
 
@@ -87,6 +87,17 @@ test('Issue #85/#87/#91: slot key matches settings namespace, locale registered,
   assert.ok(code.includes('setInterval('), 'polling interval present');
   assert.ok(code.includes('clearInterval('), 'cleanup timer on unmount present');
   assert.ok(code.includes("lastStatus: 'running'"), 'instant running status in handleRunNow');
+});
+
+test('the settings modal leads with the Feishu tab and keeps the other channels in their own tab', () => {
+  const modal = fs.readFileSync(new URL('../lib/client-src/65-modal-dialogs.js', import.meta.url), 'utf-8');
+  const state = fs.readFileSync(new URL('../lib/client-src/50-cron-screen-state.js', import.meta.url), 'utf-8');
+
+  assert.ok(state.includes("React.useState('feishu')"), 'the modal opens on the Feishu tab');
+  assert.ok(modal.includes("[['feishu', 'settings.tabFeishu'], ['channels', 'settings.tabChannels']]"),
+    'the tab strip lists Feishu before the other channels');
+  assert.ok(modal.includes("renderDeliveryGroup({"), 'the Feishu tab renders the feishu field group');
+  assert.ok(modal.includes("settingsTab === 'feishu'"), 'the two tabs render different content');
 });
 
 test('#25/#26: the UI offers every delivery channel and never drifts from the server list', () => {

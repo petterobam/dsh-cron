@@ -50,7 +50,7 @@ test('updater: registerPluginUpdater registers GET and POST handlers and rejects
 
   const unregister = registerPluginUpdater(mockCtx, {
     endpoint: '/api/dsh-cron/update',
-    packageName: '@goodandready/dsh-cron',
+    packageName: 'dsh-plugin-cron',
     manifestUrl: new URL('../package.json', import.meta.url),
   });
 
@@ -69,7 +69,7 @@ test('updater: registerPluginUpdater registers GET and POST handlers and rejects
   await registeredRoute.handler({ method: 'GET' }, mockRes);
   assert.equal(resStatus, 200);
   const statusData = JSON.parse(resBody);
-  assert.equal(statusData.packageName, '@goodandready/dsh-cron');
+  assert.equal(statusData.packageName, 'dsh-plugin-cron');
   assert.ok(statusData.currentVersion);
 
   // Test POST rejects cross-origin request

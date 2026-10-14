@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "定时任务（内置）",
+    "description": "有风 Buddy 内置的定时任务：让 DSH 规划任务、设置提醒或跟踪运行状态，支持 Shell / HTTP / SSH / Docker / LLM 作业与多渠道通知。"
+  }
+}

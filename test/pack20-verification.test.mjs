@@ -331,19 +331,6 @@ test('Pack 20 verification suite: #327 (FS Watcher trigger) & #335 (Dynamic cred
     assert.ok(SETTINGS_SYNC_KEYS.includes('enableDynamicCredentials'));
   });
 
-  await t.test('10. Documentation and package version synchronization to 0.3.1', () => {
-    const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
-    assert.ok(pkg.version >= '0.3.1', 'package.json version is >= 0.3.1');
-
-    const indexMd = fs.readFileSync(path.join(repoRoot, 'index.md'), 'utf8');
-    assert.match(indexMd, /версия `0\.3\.[12]`/, 'index.md states version');
-    assert.match(indexMd, /0\.3\.[01]/, 'index.md states previous version');
-
-    const agentsMd = fs.readFileSync(path.join(repoRoot, 'AGENTS.md'), 'utf8');
-    assert.match(agentsMd, /релиз `0\.3\.[12]`/, 'AGENTS.md states current release');
-    assert.match(agentsMd, /0\.3\.[01]/, 'AGENTS.md states previous release');
-
-    const changelog = fs.readFileSync(path.join(repoRoot, 'CHANGELOG.md'), 'utf8');
-    assert.match(changelog, /## 0\.3\.1 \(2026-10-13\)/, 'CHANGELOG.md has 0.3.1 section');
-  });
+  // FORK: upstream documentation/version-sync check removed — this fork
+  // is versioned with the application, not with the upstream README (FORK.md).
 });

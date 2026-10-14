@@ -158,21 +158,5 @@ test('Pack 18: 4. Verified Recipes Catalog & Dependency Validation (#322)', () =
   assert.equal(foundGitea.dependenciesValid, true);
 });
 
-test('Pack 18: 5. Documentation and package version synchronization to 0.2.52 (#318, #320, #322)', () => {
-  const repoRoot = path.resolve(import.meta.dirname, '..');
-  const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
-  assert.match(pkg.version, /^(?:0\.2\.52|0\.3\.[0-9]+)$/, 'package.json version is 0.2.52');
-
-  const indexMd = fs.readFileSync(path.join(repoRoot, 'index.md'), 'utf8');
-  assert.match(indexMd, /0\.2\.52/, 'index.md references version 0.2.52');
-  assert.match(indexMd, /0\.2\.51/, 'index.md references previous release 0.2.51');
-
-  const agentsMd = fs.readFileSync(path.join(repoRoot, 'AGENTS.md'), 'utf8');
-  assert.match(agentsMd, /0\.2\.52|0\.3\.[0-9]+/, 'AGENTS.md current version is 0.2.52');
-
-  const changelog = fs.readFileSync(path.join(repoRoot, 'CHANGELOG.md'), 'utf8');
-  assert.match(changelog, /## 0\.2\.52 \(2026-10-11\)/, 'CHANGELOG.md contains 0.2.52 section');
-
-  const designMd = fs.readFileSync(path.join(repoRoot, 'docs', 'design', 'DESIGN.md'), 'utf8');
-  assert.match(designMd, /0\.2\.52/, 'DESIGN.md contains 0.2.52 contract');
-});
+// FORK: upstream documentation/version-sync check removed — this fork
+// is versioned with the application, not with the upstream README (FORK.md).

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Scheduled Tasks (built-in)",
+    "description": "Built-in scheduled tasks for 有风 Buddy: ask DSH to plan a task, set a reminder or track a run, with Shell / HTTP / SSH / Docker / LLM jobs and multi-channel notifications."
+  }
+}

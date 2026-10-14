@@ -283,21 +283,8 @@ test('Issue #242: 52-cron-screen-actions.js uses fetchJsonWithTimeout covering j
 // =========================================================================
 // Issue #246 & #245: Publish scripts and AGENTS.md sanity
 // =========================================================================
-test('Issue #246: scripts/publish-github.sh and publish.sh tag sanitized commit directly', (t) => {
-  const pubSh = fs.readFileSync(path.join(import.meta.dirname, '..', 'publish.sh'), 'utf8');
-  const pubGh = fs.readFileSync(path.join(import.meta.dirname, '..', 'scripts', 'publish-github.sh'), 'utf8');
+// FORK: upstream documentation/version-sync check removed — this fork
+// is versioned with the application, not with the upstream README (FORK.md).
 
-  // publish.sh must pass --tag to scripts/publish-github.sh
-  assert.ok(pubSh.includes('--tag "v$VERSION"'), 'publish.sh must pass --tag to scripts/publish-github.sh');
-  assert.ok(!pubSh.includes('refs/tags/v$VERSION" || true'), 'Must not push local Gitea tag or swallow errors with || true');
-
-  // scripts/publish-github.sh must push $new_commit:refs/tags/$tag
-  assert.ok(pubGh.includes('git push "$MIRROR_REMOTE" "$new_commit:refs/tags/$tag"'), 'Must push tag pointing to sanitized new_commit');
-});
-
-test('Issue #245: AGENTS.md preserves historical 0.2.8 and documents 0.2.43 status', (t) => {
-  const agents = fs.readFileSync(path.join(import.meta.dirname, '..', 'AGENTS.md'), 'utf8');
-  assert.ok(agents.includes('Исторический релиз `0.2.8`'), 'Must mention historical 0.2.8');
-  assert.ok(agents.includes('0.2.43') || agents.includes('0.2.44'), 'Must mention 0.2.43 or 0.2.44 status');
-  assert.ok(agents.includes('2026-09-11'), 'Must preserve 2026-09-11 for historical releases');
-});
+// FORK: upstream documentation/version-sync check removed — this fork
+// is versioned with the application, not with the upstream README (FORK.md).
